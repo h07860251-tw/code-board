@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>邀請連結互點｜藍色星原：旅謠・序號小站</title>
+  <meta name="description" content="《藍色星原：旅謠》集結，勇闖奇波巢穴邀請連結互點：貼上你的邀請連結，幫其他星臨者助力並回報，一起累積探索次數。">
+  <meta name="theme-color" content="#f5f1e8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/invite.css">
+  <script src="/invite.js" defer></script>
+</head>
+<body class="invite-page">
+  <a class="skip-link" href="#inviteWorkspace">跳到互點清單</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <g transform="rotate(-8 16 16)">
+        <path d="M5 9.5A2.5 2.5 0 0 1 7.5 7h17A2.5 2.5 0 0 1 27 9.5v3.2a2.3 2.3 0 0 0 0 4.6v3.2a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 5 20.5v-3.2a2.3 2.3 0 0 0 0-4.6V9.5Z" fill="currentColor"/>
+        <path d="M19.5 10v1.8M19.5 15.1v1.8M19.5 20.2V22" stroke="#ff5c35" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="m9.2 15.6 2.2 2.1 4-4.4" stroke="#ff5c35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/>
+      <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8.3 12.2 2.5 2.5 4.9-5.2"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3.2 2"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8l.9-12M10 11v5.5M14 11v5.5"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M6 13l6 6 6-6"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17 17 7M8 7h9v9"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.2 2.9 18.8A1.3 1.3 0 0 0 4 20.8h16a1.3 1.3 0 0 0 1.1-2L12 3.2Z"/>
+      <path d="M12 9.2v4.8"/>
+      <circle cx="12" cy="17.1" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5"/>
+      <circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5v5h5M20 19v-5h-5"/>
+      <path d="M5.6 15.4A8 8 0 0 0 19 16M18.4 8.6A8 8 0 0 0 5 8"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/>
+      <path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 5 6v5.2c0 4.2 2.8 7.6 7 9.3 4.2-1.7 7-5.1 7-9.3V6l-7-3Z"/>
+      <path d="m9 12.2 2.2 2.2 4-4.5"/>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="4" rx="1"/>
+      <path d="M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12M12 8v13"/>
+      <path d="M12 8C10.5 5 6.2 4.6 6.2 7.2 6.2 9 9.6 8.6 12 8ZM12 8c1.5-3 5.8-3.4 5.8-.8 0 1.8-3.4 1.4-5.8.8Z"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m11 3 1.6 4.4L17 9l-4.4 1.6L11 15l-1.6-4.4L5 9l4.4-1.6L11 3ZM18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="序號小站 首頁">
+        <span class="brand-mark" aria-hidden="true"><svg><use href="#i-logo"></use></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">序號小站</span>
+          <span class="brand-sub">CODE BOARD</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="主要導覽">
+        <a class="nav-link" href="/#featured">熱門兌換碼</a>
+        <a class="nav-link" href="/#codes">序號看板</a>
+        <a class="nav-link nav-link-invite is-current" href="/invite" aria-current="page">邀請互點</a>
+        <a class="btn btn-coral btn-header" href="/#codes">
+          <svg aria-hidden="true"><use href="#i-plus"></use></svg><span>分享序號</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="invite-hero container" aria-labelledby="inviteHeroTitle">
+      <div class="invite-hero-card">
+        <div class="invite-hero-art" aria-hidden="true"></div>
+        <div class="invite-hero-copy">
+          <p class="eyebrow invite-eyebrow"><span class="pulse-dot invite-pulse" aria-hidden="true"></span>《藍色星原：旅謠》・集結，勇闖奇波巢穴</p>
+          <h1 id="inviteHeroTitle">邀請連結<br><span class="invite-marker">互點模式</span></h1>
+          <p class="invite-hero-lead">貼上你的邀請連結，幫別人點一下、回報一次。<br class="desktop-only">你幫我、我幫你，一起把探索次數領滿。</p>
+          <div class="invite-hero-chips">
+            <span class="invite-hero-chip chip-countdown"><svg aria-hidden="true"><use href="#i-clock"></use></svg><span id="eventCountdown">活動倒數計算中…</span></span>
+            <span class="invite-hero-chip"><svg aria-hidden="true"><use href="#i-users"></use></svg><span id="heroSummary">載入互點清單…</span></span>
+          </div>
+          <div class="invite-hero-actions">
+            <a class="btn btn-coral btn-lg" href="#inviteForm" id="jumpToForm">
+              <svg aria-hidden="true"><use href="#i-plus"></use></svg><span>張貼我的邀請連結</span>
+            </a>
+            <a class="btn btn-outline btn-lg" href="https://azurpromilia.jimi-global.com/" target="_blank" rel="noopener noreferrer">
+              <span>前往官方活動頁</span><svg aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+          </div>
+          <p class="invite-hero-note"><svg aria-hidden="true"><use href="#i-info"></use></svg>活動到 2026/12/31 12:00（UTC+8）・只媒合、不代點，次數以活動頁為準。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="invite-workspace container" id="inviteWorkspace" aria-label="邀請連結互點 workspace">
+      <div class="invite-layout">
+        <div class="invite-main-col">
+          <!-- 張貼邀請 -->
+          <section class="invite-form-card" aria-labelledby="inviteFormTitle">
+            <div class="invite-form-head">
+              <div>
+                <p class="section-kicker">POST YOUR LINK</p>
+                <h2 id="inviteFormTitle">張貼我的邀請連結</h2>
+              </div>
+              <span class="invite-stamp" aria-hidden="true">探索次數 +1</span>
+            </div>
+            <p class="invite-form-lead">從活動頁按「立即邀請」複製連結後貼上；系統會自動判斷是活動或下載助力，只接受官方連結。</p>
+
+            <form id="inviteForm" class="invite-form" novalidate>
+              <p class="form-error" id="inviteFormError" role="alert" tabindex="-1" hidden></p>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="inviteLinkInput">邀請連結</label>
+                  <span class="req">必填</span>
+                </div>
+                <textarea class="invite-link-input" id="inviteLinkInput" name="link" rows="3" maxlength="500" placeholder="https://azurpromilia.jimi-global.com/?inviteCode=XXXXXXXX#explore" spellcheck="false" autocomplete="off" required></textarea>
+                <div class="invite-detect" id="inviteDetect" data-kind="idle">
+                  <span class="invite-detect-dot" aria-hidden="true"></span>
+                  <span id="inviteDetectText">貼上後會自動判斷連結類型</span>
+                </div>
+              </div>
+
+              <div class="invite-form-row">
+                <div class="field">
+                  <div class="label-row">
+                    <label for="inviteNickname">你的稱呼 <span class="optional">選填</span></label>
+                    <span class="char-count"><span id="nicknameCount">0</span> / 20</span>
+                  </div>
+                  <input id="inviteNickname" name="nickname" type="text" maxlength="20" placeholder="例如：小玉" autocomplete="off">
+                </div>
+                <div class="field">
+                  <div class="label-row">
+                    <label for="inviteSlots">還需要幾次助力？</label>
+                  </div>
+                  <select id="inviteSlots" name="slots" class="invite-select" aria-describedby="inviteSlotsHint">
+                    <option value="6">6 次</option>
+                    <option value="5">5 次</option>
+                    <option value="4">4 次</option>
+                    <option value="3">3 次</option>
+                    <option value="2">2 次</option>
+                    <option value="1">1 次</option>
+                  </select>
+                  <p class="field-hint" id="inviteSlotsHint">活動助力最多可累積 6 次。</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="inviteNote">留言 <span class="optional">選填</span></label>
+                  <span class="char-count"><span id="inviteNoteCount">0</span> / 60</span>
+                </div>
+                <input id="inviteNote" name="note" type="text" maxlength="60" placeholder="例如：還差 2 次，謝謝大家！" autocomplete="off">
+              </div>
+
+              <div class="invite-form-foot">
+                <span class="invite-form-tip"><svg aria-hidden="true"><use href="#i-shield"></use></svg>只接受官方活動連結，張貼後會公開顯示</span>
+                <button class="invite-btn invite-btn-go invite-btn-submit" type="submit" id="inviteSubmit">
+                  <span class="invite-spinner" aria-hidden="true"></span>
+                  <svg class="invite-btn-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                  <span class="invite-btn-label">張貼邀請連結</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 互點清單 -->
+          <div class="invite-list-head">
+            <div class="invite-list-title">
+              <p class="section-kicker">HELP BOARD</p>
+              <h2 id="inviteBoardTitle">互點清單</h2>
+              <p class="invite-result" id="inviteResultSummary" aria-live="polite">正在載入互點清單…</p>
+            </div>
+            <p class="invite-inline-quota" id="inviteInlineQuota"></p>
+            <div class="invite-filters">
+              <div class="invite-tabs" role="group" aria-label="依狀態篩選">
+                <button class="invite-tab" type="button" data-invite-tab="open" aria-pressed="true">需要助力 <span class="invite-tab-count" data-invite-count="open">0</span></button>
+                <button class="invite-tab" type="button" data-invite-tab="full" aria-pressed="false">已額滿 <span class="invite-tab-count" data-invite-count="full">0</span></button>
+                <button class="invite-tab" type="button" data-invite-tab="owned" aria-pressed="false">我張貼的 <span class="invite-tab-count" data-invite-count="owned">0</span></button>
+                <button class="invite-tab" type="button" data-invite-tab="helped" aria-pressed="false">我助力的 <span class="invite-tab-count" data-invite-count="helped">0</span></button>
+                <button class="invite-tab" type="button" data-invite-tab="all" aria-pressed="false">全部 <span class="invite-tab-count" data-invite-count="all">0</span></button>
+              </div>
+              <div class="invite-kind-filter" role="group" aria-label="依類型篩選">
+                <button class="invite-kind-chip" type="button" data-invite-kind="all" aria-pressed="true">全部類型</button>
+                <button class="invite-kind-chip" type="button" data-invite-kind="activity" aria-pressed="false"><svg aria-hidden="true"><use href="#i-users"></use></svg>活動助力</button>
+                <button class="invite-kind-chip" type="button" data-invite-kind="download" aria-pressed="false"><svg aria-hidden="true"><use href="#i-download"></use></svg>下載助力</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="invite-offline" id="inviteOffline" role="alert" hidden>
+            <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+            <span id="inviteOfflineText">連線中斷，正在重試…</span>
+            <button class="btn btn-sm btn-outline" type="button" data-invite-action="retry">
+              <svg aria-hidden="true"><use href="#i-refresh"></use></svg><span>立即重試</span>
+            </button>
+          </div>
+
+          <div id="inviteList" aria-live="polite">
+            <div class="invite-skeleton" aria-hidden="true">
+              <div class="invite-skeleton-card"><span class="sk sk-line short"></span><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div>
+              <div class="invite-skeleton-card"><span class="sk sk-line short"></span><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="invite-side" aria-label="我的助力額度與活動規則">
+          <section class="side-card quota-card" aria-labelledby="quotaTitle">
+            <div class="side-card-head">
+              <span class="side-icon" aria-hidden="true"><svg><use href="#i-gift"></use></svg></span>
+              <div>
+                <h2 id="quotaTitle">我的助力額度</h2>
+                <p>依這台瀏覽器紀錄</p>
+              </div>
+            </div>
+            <div id="quotaContent" class="quota-content">
+              <div class="quota-row">
+                <div class="quota-head"><span>活動助力</span><strong>– <small>/ 8</small></strong></div>
+                <div class="quota-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="quota-row">
+                <div class="quota-head"><span>下載助力</span><strong>– <small>/ 1</small></strong></div>
+                <div class="quota-pips" aria-hidden="true"><i></i></div>
+              </div>
+            </div>
+            <p class="quota-note">下載助力會同時計入活動助力；清除瀏覽器資料會重置本機紀錄，實際次數仍以活動頁為準。</p>
+          </section>
+
+          <section class="side-card rules-card" aria-labelledby="rulesTitle">
+            <div class="side-card-head">
+              <span class="side-icon is-plum" aria-hidden="true"><svg><use href="#i-info"></use></svg></span>
+              <div>
+                <h2 id="rulesTitle">互點規則</h2>
+                <p>集結，勇闖奇波巢穴</p>
+              </div>
+            </div>
+            <ul class="rules-list">
+              <li><strong>活動助力</strong>：對方開你的連結完成助力，最多可累積 6 次；每位玩家最多可幫 8 位好友。</li>
+              <li><strong>下載助力</strong>：新玩家透過下載連結完成下載，最多可累積 3 次；每位玩家只能幫 1 人下載，且會同時計入雙方的活動助力。</li>
+              <li><strong>先完成再回報</strong>：請在活動頁登入 JIMI 帳號並完成助力後，再按「我已助力」；回報後無法取消。</li>
+              <li><strong>誠實互點</strong>：請勿使用腳本、分身帳號或假回報；活動資格與實際次數以官方為準。</li>
+            </ul>
+            <a class="rules-link" href="https://azurpromilia.jimi-global.com/" target="_blank" rel="noopener noreferrer">官方活動頁與完整規則 <svg aria-hidden="true"><use href="#i-external"></use></svg></a>
+          </section>
+
+          <p class="invite-side-note"><svg aria-hidden="true"><use href="#i-shield"></use></svg>本工具只協助交換邀請連結，不會自動點擊、代按或保證助力計入。</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer invite-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="footer-brand" href="/">
+          <span class="footer-mark" aria-hidden="true"><svg><use href="#i-logo"></use></svg></span>
+          <span>序號小站</span>
+        </a>
+        <p class="footer-note">邀請互點僅協助玩家交換《藍色星原：旅謠》活動連結，不會自動點擊或代為回報。活動辦法與次數以 <a href="https://azurpromilia.jimi-global.com/" target="_blank" rel="noopener noreferrer">官方活動頁</a> 為準；角色主視覺版權屬原廠所有。</p>
+      </div>
+      <p class="footer-meta"><a href="/">← 回到序號分享</a><br>邀請連結只會解析為官方網址</p>
+    </div>
+  </footer>
+
+  <dialog class="modal confirm-modal" id="inviteConfirmDialog" aria-labelledby="inviteConfirmTitle" aria-describedby="inviteConfirmMessage">
+    <div class="confirm-card invite-confirm-card">
+      <div class="confirm-icon is-success" id="inviteConfirmIcon" aria-hidden="true"><svg><use href="#i-check-circle"></use></svg></div>
+      <h2 id="inviteConfirmTitle"></h2>
+      <p id="inviteConfirmMessage"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" type="button" id="inviteConfirmCancel">先不要</button>
+        <button class="btn btn-teal" type="button" id="inviteConfirmOk">確認</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+  <div class="clipboard-helper" id="clipboardHelper" aria-hidden="true"></div>
+  <noscript><div class="noscript-note">這個工具需要啟用 JavaScript 才能張貼與回報邀請連結，請開啟後重新整理。</div></noscript>
+</body>
+</html>

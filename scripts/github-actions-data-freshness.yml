@@ -1,0 +1,35 @@
+name: 資料新鮮度檢查
+
+on:
+  push:
+    paths:
+      - "static/data/featured-games.json"
+      - "scripts/check_freshness.py"
+      - "tests/**"
+      - "server.py"
+      - ".github/workflows/data-freshness.yml"
+  pull_request:
+  schedule:
+    # 每天台灣時間 09:10 檢查一次；資料超過 72 小時未更新時工作流程會失敗並通知。
+    - cron: "10 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    name: 檢查精選兌換碼是否仍新鮮
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 檢查 featured-games.json 格式與新鮮度
+        run: python scripts/check_freshness.py --max-age-hours 72 --aging-hours 24
+
+      - name: 執行標準庫測試
+        run: python -m unittest discover -s tests -v

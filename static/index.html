@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>序號小站｜遊戲序號共享，用過即標記</title>
+  <meta name="description" content="分享線上遊戲序號的小工具。一次性序號領取後保留 10 分鐘，用過就標記下架，依遊戲分區，不用再浪費時間輸入失效序號。">
+  <meta name="theme-color" content="#f5f1e8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#featured">跳到最新兌換碼</a>
+
+  <!-- 圖示素材：全部內嵌，離線也能使用 -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <g transform="rotate(-8 16 16)">
+        <path d="M5 9.5A2.5 2.5 0 0 1 7.5 7h17A2.5 2.5 0 0 1 27 9.5v3.2a2.3 2.3 0 0 0 0 4.6v3.2a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 5 20.5v-3.2a2.3 2.3 0 0 0 0-4.6V9.5Z" fill="currentColor"/>
+        <path d="M19.5 10v1.8M19.5 15.1v1.8M19.5 20.2V22" stroke="#ff5c35" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="m9.2 15.6 2.2 2.1 4-4.4" stroke="#ff5c35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v2a2 2 0 0 0 0 4v2a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2a2 2 0 0 0 0-4v-2Z"/>
+      <path d="M15 6.5v2M15 11v2M15 15.5v2"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m20 20-3.6-3.6"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/>
+      <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8.3 12.2 2.5 2.5 4.9-5.2"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2 4.8 13.2h6L9.8 22l8.8-11.6h-6.1L13 2Z"/>
+    </symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17.5 8.5c2.5 0 4.5 1.6 4.5 3.5s-2 3.5-4.5 3.5c-4.5 0-6.5-7-11-7C4 8.5 2 10.1 2 12s2 3.5 4.5 3.5c4.5 0 6.5-7 11-7Z"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3.2 2"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8l.9-12M10 11v5.5M14 11v5.5"/>
+    </symbol>
+    <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Z"/>
+      <path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5"/>
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M6 13l6 6 6-6"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 14 4 9l5-5"/>
+      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+    </symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 8h10a5 5 0 0 1 4.8 6.4l-.8 2.7a2.6 2.6 0 0 1-4.5 1l-1.6-2.1H9.1l-1.6 2.1a2.6 2.6 0 0 1-4.5-1l-.8-2.7A5 5 0 0 1 7 8Z"/>
+      <path d="M7.5 11v3M6 12.5h3"/>
+      <circle cx="16" cy="11.4" r="0.9" fill="currentColor" stroke="none"/>
+      <circle cx="18" cy="13.4" r="0.9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.2 2.9 18.8A1.3 1.3 0 0 0 4 20.8h16a1.3 1.3 0 0 0 1.1-2L12 3.2Z"/>
+      <path d="M12 9.2v4.8"/>
+      <circle cx="12" cy="17.1" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5"/>
+      <circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5v5h5M20 19v-5h-5"/>
+      <path d="M5.6 15.4A8 8 0 0 0 19 16M18.4 8.6A8 8 0 0 0 5 8"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 5 6v5.2c0 4.2 2.8 7.6 7 9.3 4.2-1.7 7-5.1 7-9.3V6l-7-3Z"/>
+      <path d="m9 12.2 2.2 2.2 4-4.5"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m11 3 1.6 4.4L17 9l-4.4 1.6L11 15l-1.6-4.4L5 9l4.4-1.6L11 3ZM18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12.2 2.5c.3 2.6 1.5 4.4 3.2 6 1.8 1.7 3.1 3.6 3.1 6.2 0 3.9-2.9 6.8-6.5 6.8s-6.5-2.9-6.5-6.8c0-2.2 1-4 2.4-5.4.4 1.3 1.1 2.3 2.1 3 .1-3.4 1-6.7 2.2-9.8Z"/>
+      <path d="M12 21c-1.6 0-2.8-1.2-2.8-2.8 0-1.5 1-2.6 2.1-3.7.3 1.3 1.1 2.1 1.8 2.8.7.7 1.2 1.4 1.2 2.4 0 1.4-.9 1.3-2.3 1.3Z"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3.2H5a2 2 0 0 0-2 2v4.6a2 2 0 0 0 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8Z"/>
+      <circle cx="7.6" cy="7.6" r="1.2" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.5 8.5h11l-1 10.8a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8l-1-10.8Z"/>
+      <path d="M5.5 8.5h13M8.8 5.2h6.4v3.3H8.8zM14.6 4.1 17.2 7.6"/>
+    </symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 10.2V20h15v-9.8"/>
+      <path d="M3.2 10 4.8 4.6A1.5 1.5 0 0 1 6.2 3.5h11.6a1.5 1.5 0 0 1 1.4 1.1L20.8 10"/>
+      <path d="M3.2 10a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 6.4 0 2.8 2.8 0 0 0 5.6 0"/>
+      <path d="M9.6 20v-4.8h4.8V20"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="序號小站 首頁">
+        <span class="brand-mark" aria-hidden="true"><svg><use href="#i-logo"></use></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">序號小站</span>
+          <span class="brand-sub">CODE BOARD</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="主要導覽">
+        <a class="nav-link" href="#featured">最新兌換碼</a>
+        <a class="nav-link" href="#codes">序號看板</a>
+        <a class="nav-link nav-link-invite" href="/invite">邀請互點</a>
+        <a class="nav-link" href="#how">怎麼使用</a>
+        <button class="btn btn-coral btn-header" type="button" data-open-post>
+          <svg aria-hidden="true"><use href="#i-plus"></use></svg><span>分享序號</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="featured container" id="featured" aria-labelledby="featured-title" hidden>
+      <div class="featured-head">
+        <div class="featured-heading">
+          <p class="section-kicker">LATEST CODES · 最新兌換碼</p>
+          <h2 id="featured-title">最新遊戲兌換碼</h2>
+          <p class="featured-lead">從巴哈姆特熱門哈啦板前 20 名線上遊戲挑選，整理官方公告與社群回報的可用兌換碼；附目前版本與角色主視覺，點一下就能複製。</p>
+        </div>
+        <div class="featured-meta">
+          <span class="freshness-badge" id="featuredFreshness" data-status="fresh">
+            <i class="freshness-dot" aria-hidden="true"></i><span id="featuredFreshnessText">檢查資料新鮮度…</span>
+          </span>
+          <span class="featured-updated"><svg aria-hidden="true"><use href="#i-clock"></use></svg><span id="featuredUpdated">整理中…</span></span>
+          <span class="featured-source">榜單來源：<a href="https://forum.gamer.com.tw/" target="_blank" rel="noopener noreferrer">巴哈姆特哈啦區 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></span>
+        </div>
+      </div>
+      <div class="freshness-alert" id="featuredFreshAlert" role="status" hidden>
+        <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+        <span id="featuredFreshText"></span>
+      </div>
+      <div class="latest-strip" id="featuredLatest" hidden>
+        <div class="latest-strip-head">
+          <span class="latest-strip-title"><svg aria-hidden="true"><use href="#i-sparkles"></use></svg>近 7 天新增</span>
+          <span class="latest-strip-hint">依新增日期排序・按「複製」直接使用</span>
+        </div>
+        <div class="latest-list" id="featuredLatestList"></div>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+      <p class="featured-disclaimer" id="featuredDisclaimer"></p>
+    </section>
+
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>玩家互助・即時更新</p>
+        <h1 id="hero-title">好序號，留給<br><span class="marker">下一位。</span></h1>
+        <p class="hero-lead">分享線上遊戲序號，一次性的號碼用過就標記。<br class="desktop-only">不用再對著「序號已失效」發呆，也不用讓下一個人白跑一趟。</p>
+        <div class="hero-actions">
+          <button class="btn btn-coral btn-lg" type="button" data-open-post>
+            <svg aria-hidden="true"><use href="#i-plus"></use></svg><span>分享一組序號</span>
+          </button>
+          <a class="btn btn-outline btn-lg" href="#codes" data-jump-available>
+            <span>看看可用的序號</span><svg aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+          </a>
+        </div>
+        <ul class="hero-facts" aria-label="工具特點">
+          <li><svg aria-hidden="true"><use href="#i-check-circle"></use></svg>免登入</li>
+          <li><svg aria-hidden="true"><use href="#i-check-circle"></use></svg>用過即下架</li>
+          <li><svg aria-hidden="true"><use href="#i-check-circle"></use></svg>依遊戲分區</li>
+        </ul>
+        <div class="hero-invite-entry">
+          <a href="/invite">
+            <span class="entry-badge">NEW</span>
+            <span><strong>邀請連結互點</strong>　幫《藍色星原：旅謠》好友助力，一起拿探索次數</span>
+            <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-ticket" aria-label="序號看板即時統計">
+        <div class="ticket-shadow" aria-hidden="true"></div>
+        <div class="ticket">
+          <div class="ticket-head">
+            <span class="ticket-kicker"><span class="live-dot" aria-hidden="true"></span>LIVE 看板</span>
+            <span class="ticket-no">NO. 001</span>
+          </div>
+          <div class="ticket-main">
+            <span class="ticket-label">現在可用</span>
+            <div class="ticket-count"><strong id="statAvailable">0</strong><span>組序號</span></div>
+          </div>
+          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="ticket-stats">
+            <div class="ticket-stat">
+              <span><i class="mini-dot amber" aria-hidden="true"></i>有人正在用</span>
+              <strong id="statClaimed">0</strong>
+            </div>
+            <div class="ticket-stat">
+              <span><i class="mini-dot slate" aria-hidden="true"></i>已標記使用</span>
+              <strong id="statUsed">0</strong>
+            </div>
+          </div>
+          <div class="ticket-foot">
+            <svg aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span>一次性序號領取後保留 10 分鐘</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="board container" id="codes" aria-labelledby="board-title">
+      <div class="board-head">
+        <div class="board-title">
+          <p class="section-kicker">CODE BOARD</p>
+          <h2 id="board-title">序號看板</h2>
+        </div>
+        <div class="board-tools">
+          <div class="filter-tabs" role="group" aria-label="依狀態篩選">
+            <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">全部 <span class="tab-count" data-count="all">0</span></button>
+            <button class="filter-tab" type="button" data-filter="available" aria-pressed="false">可用 <span class="tab-count" data-count="available">0</span></button>
+            <button class="filter-tab" type="button" data-filter="claimed" aria-pressed="false">使用中 <span class="tab-count" data-count="claimed">0</span></button>
+            <button class="filter-tab" type="button" data-filter="used" aria-pressed="false">已使用 <span class="tab-count" data-count="used">0</span></button>
+          </div>
+          <div class="search-box" role="search">
+            <label class="sr-only" for="searchInput">搜尋遊戲或備註</label>
+            <svg aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="searchInput" type="search" placeholder="搜尋遊戲、備註或品牌…" maxlength="60" autocomplete="off" spellcheck="false">
+            <button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋" hidden>
+              <svg aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-bar" id="gameBar" aria-label="依遊戲篩選" hidden>
+        <span class="game-bar-label">遊戲專區</span>
+        <div class="game-chips" id="gameChips" role="group" aria-label="選擇遊戲"></div>
+      </div>
+
+      <div class="type-bar" id="typeBar" aria-label="依序號類型篩選" hidden>
+        <span class="game-bar-label">序號類型</span>
+        <div class="game-chips" id="typeChips" role="group" aria-label="選擇序號類型"></div>
+      </div>
+
+      <div class="connection-banner" id="connectionBanner" role="alert" hidden>
+        <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+        <span id="connectionText">連線中斷，正在重試…</span>
+        <button class="btn btn-sm btn-outline" type="button" data-action="retry">
+          <svg aria-hidden="true"><use href="#i-refresh"></use></svg><span>立即重試</span>
+        </button>
+      </div>
+
+      <div class="board-status">
+        <p class="result-summary" id="resultSummary" aria-live="polite">正在載入序號…</p>
+        <span class="auto-refresh"><span class="auto-dot" aria-hidden="true"></span>每 10 秒自動更新</span>
+      </div>
+
+      <div id="boardContent">
+        <div class="code-grid skeleton-grid" aria-hidden="true">
+          <div class="skeleton-card"><span class="sk sk-badge"></span><span class="sk sk-panel"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span><span class="sk sk-btn"></span></div>
+          <div class="skeleton-card"><span class="sk sk-badge"></span><span class="sk sk-panel"></span><span class="sk sk-line short"></span><span class="sk sk-btn"></span></div>
+          <div class="skeleton-card"><span class="sk sk-badge"></span><span class="sk sk-panel"></span><span class="sk sk-line"></span><span class="sk sk-btn"></span></div>
+          <div class="skeleton-card"><span class="sk sk-badge"></span><span class="sk sk-panel"></span><span class="sk sk-line short"></span><span class="sk sk-btn"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how container" id="how" aria-labelledby="how-title">
+      <div class="how-head">
+        <p class="section-kicker">HOW IT WORKS</p>
+        <h2 id="how-title">三個動作，好康不浪費</h2>
+      </div>
+      <ol class="how-grid">
+        <li class="how-card">
+          <span class="how-num" aria-hidden="true">01</span>
+          <span class="how-icon coral" aria-hidden="true"><svg><use href="#i-ticket"></use></svg></span>
+          <h3>貼上序號，選遊戲</h3>
+          <p>用快速按鈕選《鳴潮》、《明日方舟：終末地》或《崩壞：星穹鐵道》，序號就會自動歸進對應的遊戲專區。</p>
+        </li>
+        <li class="how-card">
+          <span class="how-num" aria-hidden="true">02</span>
+          <span class="how-icon amber" aria-hidden="true"><svg><use href="#i-clock"></use></svg></span>
+          <h3>領取後保留 10 分鐘</h3>
+          <p>一次性序號要按「領取序號」才看得到。保留期間其他人會看到「使用中」，不會傻傻重複輸入。</p>
+        </li>
+        <li class="how-card">
+          <span class="how-num" aria-hidden="true">03</span>
+          <span class="how-icon teal" aria-hidden="true"><svg><use href="#i-check-circle"></use></svg></span>
+          <h3>用掉就標記下架</h3>
+          <p>兌換成功後按「我已經用掉了」，序號立刻永久移除。忘記標也沒關係，保留時間到會自動釋出。</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <span class="footer-mark" aria-hidden="true"><svg><use href="#i-ticket"></use></svg></span>
+          <span>序號小站</span>
+        </div>
+        <p class="footer-note">讓好康流動，不讓時間白費。本工具只提供序號分享與狀態回報，不會代為兌換；請勿張貼盜刷或違法取得的序號。</p>
+      </div>
+      <p class="footer-meta">免註冊・免追蹤<br>資料存在自己的 SQLite 檔案裡</p>
+    </div>
+  </footer>
+
+  <!-- 張貼序號視窗 -->
+  <dialog class="modal post-modal" id="postDialog" aria-labelledby="postTitle">
+    <form class="modal-card post-card" id="postForm" novalidate>
+      <div class="modal-head">
+        <div>
+          <p class="section-kicker">SHARE A CODE</p>
+          <h2 id="postTitle">分享一組序號</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-post aria-label="關閉視窗">
+          <svg aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="form-error" id="postError" role="alert" tabindex="-1" hidden></p>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="gameInput">遊戲名稱</label>
+            <span class="req">必填</span>
+          </div>
+          <div class="game-presets" id="gamePresets" role="group" aria-label="熱門遊戲快速選擇">
+            <button class="preset-chip" type="button" data-game-preset="鳴潮" aria-pressed="false"><i class="preset-dot" aria-hidden="true"></i>鳴潮</button>
+            <button class="preset-chip" type="button" data-game-preset="明日方舟：終末地" aria-pressed="false"><i class="preset-dot" aria-hidden="true"></i>明日方舟：終末地</button>
+            <button class="preset-chip" type="button" data-game-preset="崩壞：星穹鐵道" aria-pressed="false"><i class="preset-dot" aria-hidden="true"></i>崩壞：星穹鐵道</button>
+            <button class="preset-chip" type="button" data-game-preset="原神" aria-pressed="false"><i class="preset-dot" aria-hidden="true"></i>原神</button>
+            <button class="preset-chip" type="button" data-game-preset="絕區零" aria-pressed="false"><i class="preset-dot" aria-hidden="true"></i>絕區零</button>
+          </div>
+          <input id="gameInput" name="game" type="text" maxlength="40" placeholder="選擇上方遊戲，或輸入其他名稱" autocomplete="off" list="gameSuggestions" required>
+          <datalist id="gameSuggestions">
+            <option value="鳴潮"></option>
+            <option value="明日方舟：終末地"></option>
+            <option value="崩壞：星穹鐵道"></option>
+            <option value="原神"></option>
+            <option value="絕區零"></option>
+          </datalist>
+          <p class="field-hint">同一款遊戲會歸在同一區；簡稱會自動對應（例如「星鐵」→ 崩壞：星穹鐵道）。</p>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="codeInput">序號</label>
+            <span class="req">必填</span>
+          </div>
+          <input class="mono-input" id="codeInput" name="code" type="text" maxlength="120" placeholder="例如：ABCD-EFGH-IJKL" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          <p class="field-hint">直接貼上即可。一次性序號張貼後會先隱藏，有人領取時才顯示。</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>序號類型</legend>
+          <div class="category-options">
+            <label class="category-option">
+              <input type="radio" name="category" value="standard" checked>
+              <span class="category-chip"><svg aria-hidden="true"><use href="#i-tag"></use></svg>一般序號</span>
+            </label>
+            <label class="category-option">
+              <input type="radio" name="category" value="drink">
+              <span class="category-chip"><svg aria-hidden="true"><use href="#i-cup"></use></svg>飲料合作</span>
+            </label>
+            <label class="category-option">
+              <input type="radio" name="category" value="retail">
+              <span class="category-chip"><svg aria-hidden="true"><use href="#i-store"></use></svg>通路合作</span>
+            </label>
+            <label class="category-option">
+              <input type="radio" name="category" value="event">
+              <span class="category-chip"><svg aria-hidden="true"><use href="#i-ticket"></use></svg>實體活動</span>
+            </label>
+          </div>
+          <div class="source-field" id="sourceField" hidden>
+            <div class="label-row">
+              <label for="sourceInput" id="sourceLabel"><span id="sourceLabelText">飲料／合作品牌</span> <span class="optional">選填</span></label>
+              <span class="char-count"><span id="sourceCount">0</span> / 40</span>
+            </div>
+            <input id="sourceInput" name="source" type="text" maxlength="40" placeholder="例如：泰山冰鎮 × 神魔之塔" autocomplete="off">
+            <p class="field-hint" id="sourceHint">寫上飲料或合作品牌，卡片與搜尋都會顯示，之後更容易被找到。</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>使用方式</legend>
+          <div class="kind-options">
+            <label class="kind-option">
+              <input type="radio" name="kind" value="single" checked>
+              <span class="kind-option-inner">
+                <span class="kind-icon single" aria-hidden="true"><svg><use href="#i-bolt"></use></svg></span>
+                <span class="kind-copy"><strong>一次性序號</strong><span>限一人使用，用過就下架</span></span>
+                <span class="radio-mark" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="kind-option">
+              <input type="radio" name="kind" value="multi">
+              <span class="kind-option-inner">
+                <span class="kind-icon multi" aria-hidden="true"><svg><use href="#i-infinity"></use></svg></span>
+                <span class="kind-copy"><strong>多人可用</strong><span>活動碼等，大家都能重複用</span></span>
+                <span class="radio-mark" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="noteInput">備註 <span class="optional">選填</span></label>
+            <span class="char-count"><span id="noteCount">0</span> / 200</span>
+          </div>
+          <textarea id="noteInput" name="note" rows="2" maxlength="200" placeholder="例如：限定亞服、到期日 12/31、需要新手帳號…"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <span class="modal-foot-note"><svg aria-hidden="true"><use href="#i-lock"></use></svg>免登入，張貼後立即生效</span>
+        <div class="modal-foot-actions">
+          <button class="btn btn-ghost" type="button" data-close-post>取消</button>
+          <button class="btn btn-coral" type="submit" id="postSubmit">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <svg class="btn-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            <span class="btn-label">張貼序號</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 確認視窗 -->
+  <dialog class="modal confirm-modal" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <div class="confirm-card">
+      <div class="confirm-icon" id="confirmIcon" aria-hidden="true"><svg><use href="#i-alert"></use></svg></div>
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" type="button" id="confirmCancel">取消</button>
+        <button class="btn btn-dark" type="button" id="confirmOk">確認</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+  <div class="clipboard-helper" id="clipboardHelper" aria-hidden="true"></div>
+
+  <noscript>
+    <div class="noscript-note">這個工具需要啟用 JavaScript 才能張貼與領取序號，請開啟後重新整理。</div>
+  </noscript>
+</body>
+</html>
