@@ -110,7 +110,7 @@ class CheckFreshnessTests(unittest.TestCase):
     def test_real_file_is_valid_and_fresh(self) -> None:
         report = check_freshness.check_featured_data(
             self.real_data,
-            self.updated + datetime.timedelta(hours=1),
+            self.updated + datetime.timedelta(minutes=5),
             static_dir=ROOT / "static",
         )
         self.assertTrue(report["ok"], report["errors"])
@@ -119,7 +119,63 @@ class CheckFreshnessTests(unittest.TestCase):
         self.assertEqual(report["summary"]["codes"], 18)
         self.assertEqual(report["summary"]["active_codes"], 18)
         self.assertEqual(report["summary"]["expired_codes"], 0)
+        self.assertEqual(report["summary"]["redeem_games"], 3)
         self.assertEqual(report["errors"], [])
+
+        redeem_games = {game["id"]: game["redeem"] for game in self.real_data["games"] if game.get("redeem")}
+        self.assertEqual(set(redeem_games), {"silver-palace", "brown-dust-2", "genshin"})
+        self.assertEqual(redeem_games["silver-palace"]["code_param"], "code")
+        self.assertEqual(redeem_games["genshin"]["code_param"], "code")
+        self.assertNotIn("code_param", redeem_games["brown-dust-2"])
+        self.assertTrue(redeem_games["brown-dust-2"]["note"])
+
+    def test_redeem_link_validation(self) -> None:
+        data = make_data()
+        data["games"][0]["redeem"] = {
+            "url": "https://example.com/gift?lang=zh-TW",
+            "code_param": "code",
+            "label": "官網兌換",
+            "note": "登入後會自動帶入序號。",
+        }
+        report = check_freshness.check_featured_data(data, UPDATED, check_assets=False)
+        self.assertTrue(report["ok"], report["errors"])
+        self.assertEqual(report["summary"]["redeem_games"], 1)
+
+        invalid_cases = (
+            ("http://example.com/gift", "code", "官網兌換", ""),
+            ("https://example.com/gift with space", "code", "官網兌換", ""),
+            ("https://example.com/gift", "bad param", "官網兌換", ""),
+            ("https://example.com/gift", "1code", "官網兌換", ""),
+            ("https://example.com/gift", "code", "", ""),
+            ("https://example.com/gift", "code", "x" * 21, ""),
+            ("https://example.com/gift", "code", "官網兌換", "n" * 101),
+            ("https://example.com/gift", 123, "官網兌換", ""),
+        )
+        for url, code_param, label, note in invalid_cases:
+            with self.subTest(url=url, code_param=code_param, label=label, note=note[:5]):
+                data = make_data()
+                data["games"][0]["redeem"] = {
+                    "url": url,
+                    "code_param": code_param,
+                    "label": label,
+                    "note": note,
+                }
+                report = check_freshness.check_featured_data(data, UPDATED, check_assets=False)
+                self.assertFalse(report["ok"])
+                joined = "\n".join(report["errors"])
+                self.assertIn("redeem", joined)
+                self.assertEqual(report["summary"]["redeem_games"], 0)
+
+        data = make_data()
+        data["games"][0]["redeem"] = "https://example.com/gift"
+        report = check_freshness.check_featured_data(data, UPDATED, check_assets=False)
+        self.assertFalse(report["ok"])
+        self.assertIn("redeem 必須是物件", "\n".join(report["errors"]))
+
+        # 沒有 redeem 的遊戲仍可通過（例如只能遊戲內兌換）。
+        report = check_freshness.check_featured_data(make_data(), UPDATED, check_assets=False)
+        self.assertTrue(report["ok"], report["errors"])
+        self.assertEqual(report["summary"]["redeem_games"], 0)
 
     def test_aging_and_stale(self) -> None:
         aging = check_freshness.check_featured_data(

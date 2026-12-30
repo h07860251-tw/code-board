@@ -13,6 +13,7 @@
 ## 功能亮點
 
 - **最新兌換碼放在首頁最上方（角色主視覺 × 目前版本）**：進站第一眼就是「最新遊戲兌換碼」，位置在頁首下方、主視覺之前。最上面是「近 7 天新增」快速複製列（依新增日期新到舊），下面是從巴哈姆特熱門哈啦板前 20 名線上遊戲挑選的角色主視覺卡片；新碼有「最新」徽章、卡片內代碼依新增日期排序，右上顯示「目前版本」，並列出仍在期限內的兌換碼、獎勵與期限，一鍵複製。看板分組標題也會套用同一張主視覺，並標示目前版本與巴哈排名。
+- **官網直兌一鍵前往**：支援官方網頁兌換的遊戲，卡片標題列與各代碼旁會多一個「官網兌換」連結（近 7 天新增列也有外部連結圖示），點擊以新分頁開啟官方兌換頁。《原神》與《白銀之城》的網址會自動帶入該序號；《棕色塵埃 2》官網需自行輸入暱稱與酷碰序號，因此卡片會提示先按「複製」。只能在遊戲內兌換的《鳴潮》與《神魔之塔》不顯示此連結，避免誤導。
 - **資料新鮮度看得見、也會自動檢查**：兌換碼區清楚顯示「最後更新」時間與新鮮度徽章（新鮮／請留意時效／可能過期）；超過 24 小時會顯示提醒，超過 72 小時顯示明顯的過期警告。資料由 `GET /api/featured` 附上伺服器時間計算，前端每分鐘重算；另有 `scripts/check_freshness.py` 可手動或交給 CI 檢查，資料過期會以失敗結束並提示原因。
 - **邀請連結互點模式（`/invite`）**：針對《藍色星原：旅謠》「集結，勇闖奇波巢穴」網頁活動，提供邀請連結媒合清單。貼上官方邀請連結後自動判斷「活動助力（最多 6 次）」或「下載助力（最多 3 次）」，其他玩家先開連結完成助力，再回報「我已助力」；系統會記錄還缺幾次、每人活動 8 次／下載 1 次的額度、下載助力同步計入活動助力，以及期滿、刪除與防重複回報。版面採羊皮紙任務清單風格，桌機與手機皆可用。
 - **依遊戲分區**：看板以《白銀之城》、《鳴潮》、《神魔之塔》、《棕色塵埃 2》、《原神》等遊戲分組，上方有遊戲專區篩選與狀態分頁，可交叉篩選、搜尋遊戲、備註、品牌或序號類型。分享時可用快速按鈕一鍵選遊戲。
@@ -68,17 +69,19 @@ python server.py --host 0.0.0.0 --port 8000
 
 ---
 
-## 最新兌換碼（2026/12/30 21:35 UTC+8 快照）
+## 最新兌換碼（2026/12/30 22:18 UTC+8 快照）
 
 區塊位於**首頁最上方**（頁首下方、主視覺之前），依序是「近 7 天新增」快速複製列與角色主視覺卡片。以下遊戲皆來自擷取當下[巴哈姆特哈啦區](https://forum.gamer.com.tw/)熱門看板前 20 名（12/30 21:20 擷取；前 20 名完整榜單、每組代碼的查證連結與角色主視覺來源，見 [`docs/SOURCES.md`](docs/SOURCES.md)）。
 
-| 巴哈熱門 | 遊戲 | 目前版本 | 本期收錄兌換碼（新到舊） | 期限 |
-| --- | --- | --- | --- | --- |
-| #6 | 白銀之城 | **1.0**「焚盡灰姑娘」 | `SHIBUYA`（12/25 新增）、`SILVERGIFT`、`SP777`、`SP888`、`SP1214` | 皆官方未公告期限（Gachafeed 12/30 仍列可用） |
-| #7 | 鳴潮 | **4.0**「歸於暮鄉的舊痂」 | `WUTHERINGGIFT` | 無公告截止日（長駐新手碼，每帳號限一次） |
-| #9 | 神魔之塔 | **2026.7**（約會大作戰合作） | `DALMIO1225`（12/25）、`2612CHRISTMAS`（12/25）、`261224IGXMAS`（12/24） | 2027/01/03 23:59、2026/12/31 23:59、2026/12/31 23:59 |
-| #10 | 棕色塵埃 2 | **2.41.13** | `BURAJORADILABO26`（12/27）、`BD2RADIOSANTA`、`2026BD2DEC`、`BD2RADIOWOLF` | 12/30 23:59 KST（台灣 22:59）、2027/01/31 23:59 KST、12/31 23:59 KST、12/31 23:59 KST |
-| #18 | 原神 | **7.3**「她所眷愛的世界」 | `TSARITSA`（12/29）、`HAPPYNEWYEAR`（12/28）、`TsaritsasCallToArms`、`ANASTASYA`、`GENSHINGIFT` | 2027/01/30、2027/01/09、2027/01/15 23:59、2027/02/03 00:00、長駐／週期開放 |
+| 巴哈熱門 | 遊戲 | 目前版本 | 本期收錄兌換碼（新到舊） | 期限 | 官網直兌 |
+| --- | --- | --- | --- | --- | --- |
+| #6 | 白銀之城 | **1.0**「焚盡灰姑娘」 | `SHIBUYA`（12/25 新增）、`SILVERGIFT`、`SP777`、`SP888`、`SP1214` | 皆官方未公告期限（Gachafeed 12/30 仍列可用） | [官網兌換頁](https://silverpalace.elementagames.com/special/gift/)，連結會自動帶入序號 |
+| #7 | 鳴潮 | **4.0**「歸於暮鄉的舊痂」 | `WUTHERINGGIFT` | 無公告截止日（長駐新手碼，每帳號限一次） | 僅遊戲內兌換 |
+| #9 | 神魔之塔 | **2026.7**（約會大作戰合作） | `DALMIO1225`（12/25）、`2612CHRISTMAS`（12/25）、`261224IGXMAS`（12/24） | 2027/01/03 23:59、2026/12/31 23:59、2026/12/31 23:59 | 僅遊戲內兌換 |
+| #10 | 棕色塵埃 2 | **2.41.13** | `BURAJORADILABO26`（12/27）、`BD2RADIOSANTA`、`2026BD2DEC`、`BD2RADIOWOLF` | 12/30 23:59 KST（台灣 22:59）、2027/01/31 23:59 KST、12/31 23:59 KST、12/31 23:59 KST | [官網兌換頁](https://redeem.bd2.pmang.cloud/bd2/index.html?lang=zh-TW)，需先複製序號並輸入暱稱 |
+| #18 | 原神 | **7.3**「她所眷愛的世界」 | `TSARITSA`（12/29）、`HAPPYNEWYEAR`（12/28）、`TsaritsasCallToArms`、`ANASTASYA`、`GENSHINGIFT` | 2027/01/30、2027/01/09、2027/01/15 23:59、2027/02/03 00:00、長駐／週期開放 | [官網兌換頁](https://genshin.hoyoverse.com/zh-tw/gift)，連結會自動帶入序號 |
+
+- **官網兌換連結**：《白銀之城》與《原神》的官網兌換頁支援以 `?code=<序號>` 預先填入，按卡片或各代碼列的「官網兌換」會直接帶入該序號（仍須登入官方帳號並選擇角色／伺服器）。《棕色塵埃 2》的官方酷碰頁只支援 `lang` 與 `userId`（暱稱）參數，不會預填序號，按「官網兌換」只會開啟頁面，請先按「複製」再貼上。《鳴潮》與《神魔之塔》查無網頁輸入虛寶碼的官方頁面，因此不顯示連結；查證紀錄見 [`docs/SOURCES.md`](docs/SOURCES.md#官網兌換頁查證20261230)。
 
 - 獎勵內容、各代碼的出處、`added_at` 與備註都寫在 `static/data/featured-games.json`，並直接顯示在卡片上；新增未滿 7 天的代碼會出現在「近 7 天新增」列，並在卡片內帶「最新」徽章。
 - **期限過了會自動隱藏**：前端每次載入與每分鐘都會檢查 `expires_at`，過期代碼不會再出現在卡片或最新列；若某遊戲已無可用代碼，該卡片也會自動消失。
@@ -89,7 +92,7 @@ python server.py --host 0.0.0.0 --port 8000
 ### 資料怎麼確保是新鮮的
 
 ```text
-最後更新 21:35 ──未滿 24h──▶ 新鮮（綠色）
+最後更新 22:18 ──未滿 24h──▶ 新鮮（綠色）
                  24～72h ──▶ 請留意時效（琥珀色＋提醒橫幅）
                  超過 72h ─▶ 可能過期（紅色＋「請以官方公告為準」警告）
 ```
@@ -105,7 +108,7 @@ python server.py --host 0.0.0.0 --port 8000
 ### 更新最新兌換碼
 
 1. 重新查證[巴哈熱門看板](https://forum.gamer.com.tw/)前 20 名、各遊戲目前版本與官方／整理站兌換碼，把榜單與每碼來源記錄到 [`docs/SOURCES.md`](docs/SOURCES.md)。
-2. 編輯 `static/data/featured-games.json`：更新 `updated_at`、`updated_label`、`ranking.captured_at` 與各遊戲的 `rank`、`version`；新增代碼時填入 `added_at`（含時區）、`expires_at`（含時區，無期限填 `null`）、`reward`、`expiry_label`、`note`。已過期或確定失效的代碼直接移除。
+2. 編輯 `static/data/featured-games.json`：更新 `updated_at`、`updated_label`、`ranking.captured_at` 與各遊戲的 `rank`、`version`；新增代碼時填入 `added_at`（含時區）、`expires_at`（含時區，無期限填 `null`）、`reward`、`expiry_label`、`note`。已過期或確定失效的代碼直接移除。若官網有支援網頁兌換，補上該遊戲的 `redeem`（`url`、可選 `code_param`／`label`／`note`）；官網不支援時不要填。
 3. 替換 `static/assets/games/<id>.webp` 即可更換主視覺；CSS 的 `.art-<id>` 控制背景位置與裁切。
 4. 執行 `python scripts/check_freshness.py` 與 `python -m unittest discover -s tests` 確認通過。
 5. 重新整理頁面即生效；`/api/featured` 使用 `Cache-Control: no-store`，JSON、CSS、JS 使用 `no-cache`，圖片快取一天。
@@ -249,6 +252,7 @@ git push
 這是一個給小型社群、朋友群使用的輕量工具，刻意保持簡單，請留意以下特性：
 
 - **最新兌換碼是編輯整理的快照，不是即時 API**：兌換碼與版本資訊整理自官方公告與巴哈情報，具有時效性；系統會顯示最後更新時間、在 24／72 小時後提出提醒，`scripts/check_freshness.py` 與 GitHub Actions 範本可在超過 72 小時時發出失敗通知，但**不會自動上網抓新碼**——仍需維護者查證後更新 JSON。過期代碼會依 `expires_at` 自動隱藏，但「無公告期限」的代碼仍可能提前被領完或改為限縮資格。
+- **「官網兌換」連結只是前往官方頁面**：是否支援網頁兌換、能不能用 `?code=` 預填序號，都依 2026/12/30 查證時的官網行為設定；官方改版可能讓連結或預填失效。實際兌換、登入帳號與獎勵發放都由各遊戲官方處理，本站不代為兌換、也不儲存你的遊戲帳號。
 - **角色主視覺版權屬各遊戲原廠**：圖片取自官方網站、官方宣傳素材或官方新聞稿配圖，僅作粉絲社群展示；若要商業使用，請取得授權或替換成自有素材。完整清單見 [`docs/SOURCES.md`](docs/SOURCES.md)。
 - **邀請互點的額度與回報是本機＋自報機制**：沒有 JIMI 帳號登入，也不是官方 API 驗證。額度依瀏覽器 `localStorage` 的匿名識別計算，清除資料即重置；「我已助力」需要玩家自律回報，請勿以腳本、分身或假回報刷次數。
 - **邀請互點清單只收官方連結**：目前只支援 `azurpromilia.jimi-global.com` 的活動首頁連結，遮蔽其他網域；若官方網址或活動規則變更，需同步更新 `server.py` 的 `INVITE_HOST`、`INVITE_EVENTS` 與前端文案。
@@ -270,7 +274,7 @@ git push
 - 舊版 `codes.db` 啟動時會自動補上 `category`（預設 `standard`）與 `source`（預設空字串）欄位，既有資料自動視為一般序號，不需要刪庫。
 - 最新兌換碼資料存在 `static/data/featured-games.json`；角色主視覺存在 `static/assets/games/`，兩者都可直接備份或版本控制。
 - 想從乾淨看板重新開始：停止伺服器後刪除 `data/` 資料夾即可；精選卡片不受影響。
-- `data/` 已列入 `.gitignore`，不會被版本控制追蹤。
+- 根目錄的 `data/`（看板資料庫）已列入 `.gitignore`，不會被版本控制追蹤；`static/data/featured-games.json` 是網站資料，會隨原始碼一起版控。
 
 ---
 
@@ -280,7 +284,7 @@ git push
 
 | 方法 | 路徑 | 說明 |
 | --- | --- | --- |
-| `GET` | `/api/featured` | 取得最新兌換碼資料：`games`、`updated_at`、`updated_label`、`ranking`、`disclaimer`，加上伺服器計算的 `freshness`（`status`：`fresh`／`aging`／`stale`／`unknown`、`age_hours`、`aging_hours`、`stale_hours`、`updated_at`、`checked_at`）與 `server_now`。 |
+| `GET` | `/api/featured` | 取得最新兌換碼資料：`games`、`updated_at`、`updated_label`、`ranking`、`disclaimer`，加上伺服器計算的 `freshness`（`status`：`fresh`／`aging`／`stale`／`unknown`、`age_hours`、`aging_hours`、`stale_hours`、`updated_at`、`checked_at`）與 `server_now`。各遊戲可含 `redeem`：`url`（https 官網兌換頁）、`code_param`（可預先帶入序號的查詢參數）、`label`、`note`。 |
 | `GET` | `/api/codes` | 取得全部序號（含已使用紀錄）與伺服器時間。每筆含 `category`（`standard`／`drink`／`retail`／`event`）與 `source`。未領取的一次性序號只回傳 `"code": null`；只有多人可用序號，或由目前憑證領取中的一次性序號，才會回傳明文。 |
 | `POST` | `/api/codes` | 建立分享。JSON：`game`、`code`、`kind`（`single`／`multi`）、`category`（選填，預設 `standard`；可用 `drink`／`retail`／`event`）、`source`（選填，來源／品牌／通路／活動，最多 40 字；`standard` 會忽略）、`note`（選填）。回傳 `code` 卡片（含類型與來源）與只出現一次的 `owner_token`。重複序號回 `409`。 |
 | `POST` | `/api/codes/{id}/claim` | 領取一次性序號，保留 10 分鐘。成功回傳 `claim_token` 與含明文的卡片；已被領取或已使用回 `409`。 |
@@ -316,13 +320,13 @@ curl -X POST http://127.0.0.1:8000/api/codes \
 python -m unittest discover -s tests -v
 ```
 
-`tests/test_api.py`（29 個）與 `tests/test_freshness.py`（11 個）皆使用標準庫 `unittest`，共 40 個測試，涵蓋：
+`tests/test_api.py`（29 個）與 `tests/test_freshness.py`（12 個）皆使用標準庫 `unittest`，共 41 個測試，涵蓋：
 
 - 靜態檔案（含 `featured-games.json`、五張精選主視覺、`/invite` 與互點頁素材）、安全標頭、404、JSON 格式錯誤、欄位驗證
-- 精選資料一致性：五款遊戲排名（6／7／9／10／18）都在前 20、版本欄位齊全、代碼不重複、期限與新增時間含時區、對應主視覺存在且可快取
+- 精選資料一致性：五款遊戲排名（6／7／9／10／18）都在前 20、版本欄位齊全、代碼不重複、期限與新增時間含時區、對應主視覺存在且可快取；官網兌換欄位只有白銀之城、棕色塵埃 2、原神設定，且皆為 https
 - `/api/featured`：回傳五款遊戲、`server_now` 與新鮮度欄位，狀態為 `fresh`，`POST` 回 405
 - 新鮮度邏輯：`fresh`／`aging`／`stale`／`unknown` 邊界（24／72 小時）、未來時間不算負年齡、門檻設定不合法時退回安全預設
-- `scripts/check_freshness.py`：真實資料格式與數量（5 款、18 碼）、aging 警告、stale 失敗、到期碼警告但不當成錯誤、缺主視覺、重複代碼、重複遊戲 id、缺欄位、非法時間，以及 CLI 離開碼 0／1／2 與 `--json` 輸出
+- `scripts/check_freshness.py`：真實資料格式與數量（5 款、18 碼、官網直兌 3 款）、官網兌換欄位驗證（http 網址、非法 `code_param`、label／note 過長、非物件都拒絕，沒有 `redeem` 仍可通過）、aging 警告、stale 失敗、到期碼警告但不當成錯誤、缺主視覺、重複代碼、重複遊戲 id、缺欄位、非法時間，以及 CLI 離開碼 0／1／2 與 `--json` 輸出
 - 遊戲簡稱／別名歸類
 - 序號類型：省略 `category` 視為一般序號、型別白名單驗證、來源長度／控制字元檢查、一般序號忽略來源、飲料合作一次性序號的遮罩→領取→使用後保留類型與品牌、通路合作／實體活動／多人可用類型
 - 舊版資料庫 migration：沒有 `category`／`source` 欄位的 `codes` 表就地補欄位，舊資料自動成為一般序號，重啟不重複 ALTER
@@ -336,7 +340,7 @@ python -m unittest discover -s tests -v
 - 活動結束後拒絕新貼文與回報（410）但仍可刪除
 - 10 個執行緒同時搶最後一個助力名額，只有 1 人成功
 
-介面另以 Playwright + Chrome 實際走過桌機與手機尺寸的：最新兌換碼是 `<main>` 第一區塊且視覺上在 hero 之前、五張卡片排名／版本／各卡代碼新到舊排序、近 7 天新增列（7 碼）與「最新」徽章、從最新列與卡片複製到剪貼簿、按「看玩家分享」帶入看板篩選並捲動、新鮮度徽章與 stale／aging／unknown 提醒橫幅（以路由攔截模擬舊資料）、到期代碼與整張卡片自動隱藏、手機版無橫向溢出；另也走過序號類型表單與篩選、飲料合作一次性序號領取流程、邀請互點頁流程等（Playwright 非執行本專案的必要套件，未列入專案相依）。
+介面另以 Playwright + Chrome 實際走過桌機與手機尺寸的：最新兌換碼是 `<main>` 第一區塊且視覺上在 hero 之前、五張卡片排名／版本／各卡代碼新到舊排序、近 7 天新增列（7 碼）與「最新」徽章、從最新列與卡片複製到剪貼簿、按「看玩家分享」帶入看板篩選並捲動、官網兌換連結（白銀之城與原神各 5 個代碼連結自動帶入 `?code=`、棕色塵埃 2 卡頭連結與提示、最新列 4 個外部連結，皆為新分頁並帶 `rel="noopener noreferrer"`）、新鮮度徽章與 stale／aging／unknown 提醒橫幅（以路由攔截模擬舊資料）、到期代碼與整張卡片自動隱藏、手機版無橫向溢出；另以 Chrome 實際開啟白銀之城、棕色塵埃 2、原神官網兌換頁確認可進入與預填行為；也走過序號類型表單與篩選、飲料合作一次性序號領取流程、邀請互點頁流程等（Playwright 非執行本專案的必要套件，未列入專案相依）。
 
 ---
 
@@ -358,7 +362,7 @@ python -m unittest discover -s tests -v
 │  ├─ invite.js                    # 互點頁：連結偵測、表單、清單、回報、額度
 │  ├─ favicon.svg
 │  ├─ data/
-│  │  └─ featured-games.json       # 最新兌換碼：遊戲、版本、兌換碼、新增／到期時間與來源
+│  │  └─ featured-games.json       # 最新兌換碼：遊戲、版本、兌換碼、新增／到期時間、官網兌換連結與來源
 │  └─ assets/games/                # 主視覺（WebP）
 │     ├─ silver-palace.webp
 │     ├─ wuwa.webp
@@ -368,7 +372,7 @@ python -m unittest discover -s tests -v
 │     └─ azur-promilia.webp        # 邀請互點頁主視覺
 ├─ tests/
 │  ├─ test_api.py                  # 標準庫 API／流程／併發／精選／類型／migration／邀請互點測試（29 個）
-│  └─ test_freshness.py            # 新鮮度狀態、check_freshness.py 與 CLI 測試（11 個）
+│  └─ test_freshness.py            # 新鮮度狀態、官網兌換欄位、check_freshness.py 與 CLI 測試（12 個）
 ├─ docs/
 │  ├─ SOURCES.md                   # 榜單、兌換碼、版本、邀請活動與圖片來源查證
 │  ├─ screenshot.png               # 桌機版首頁截圖（最新兌換碼在最上方）

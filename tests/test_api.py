@@ -226,6 +226,10 @@ class StaticAndValidationTests(ServerTestCase):
         self.assertIsInstance(data["freshness"]["aging_hours"], int)
         self.assertIsInstance(data["freshness"]["stale_hours"], int)
         self.assertGreater(data["freshness"]["stale_hours"], data["freshness"]["aging_hours"])
+        self.assertEqual(
+            [game["name"] for game in games if game.get("redeem")],
+            ["白銀之城", "棕色塵埃2", "原神"],
+        )
 
         seen_codes: set[str] = set()
         for game in games:
@@ -234,6 +238,13 @@ class StaticAndValidationTests(ServerTestCase):
                 self.assertTrue(game["codes"], "每個精選遊戲至少要有一組兌換碼")
                 self.assertTrue(game["official_url"].startswith("https://"))
                 self.assertTrue(game["source_url"].startswith("https://"))
+                redeem = game.get("redeem")
+                if redeem is not None:
+                    self.assertTrue(redeem["url"].startswith("https://"))
+                    self.assertEqual(redeem["label"], "官網兌換")
+                    self.assertTrue(redeem["note"])
+                    if "code_param" in redeem:
+                        self.assertEqual(redeem["code_param"], "code")
                 asset = f"/assets/games/{game['id']}.webp"
                 with urllib.request.urlopen(self.base + asset, timeout=10) as response:
                     self.assertEqual(response.status, 200)

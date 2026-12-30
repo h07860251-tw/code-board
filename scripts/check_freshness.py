@@ -11,8 +11,8 @@
     1  格式錯誤、主視覺缺檔，或資料已超過 --max-age-hours（CI 會失敗並提醒更新）
     2  參數或檔案讀取錯誤
 
-這個腳本只使用 Python 標準庫；GitHub Actions 的 .github/workflows/data-freshness.yml
-會每天執行一次，資料過期時寄出失敗通知，避免網站長期停留在舊快照。
+這個腳本只使用 Python 標準庫；GitHub Actions 範本在 scripts/github-actions-data-freshness.yml，
+每天執行一次，資料過期時寄出失敗通知，避免網站長期停留在舊快照。
 """
 
 from __future__ import annotations
@@ -24,11 +24,21 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_FILE = ROOT / "static" / "data" / "featured-games.json"
 STATIC_DIR = ROOT / "static"
 ID_PATTERN = re.compile(r"^[a-z0-9-]{1,40}$")
+REDEEM_PARAM_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,31}$")
+
+
+def is_https_url(value: Any) -> bool:
+    """檢查是否為含主機名稱、無空白的 https:// 網址。"""
+    if not isinstance(value, str) or not value.startswith("https://") or any(ch.isspace() for ch in value):
+        return False
+    parsed = urlparse(value)
+    return parsed.scheme == "https" and bool(parsed.netloc)
 
 
 def parse_iso(value: Any) -> datetime | None:
@@ -65,6 +75,7 @@ def check_featured_data(
         "codes": 0,
         "active_codes": 0,
         "expired_codes": 0,
+        "redeem_games": 0,
         "age_hours": None,
         "updated_at": None,
         "status": "unknown",
@@ -140,9 +151,46 @@ def check_featured_data(
             errors.append(f"{label}：缺少目前版本 version。")
 
         for field in ("official_url", "source_url"):
-            value = game.get(field)
-            if not isinstance(value, str) or not value.startswith("https://"):
+            if not is_https_url(game.get(field)):
                 errors.append(f"{label}：{field} 必須是 https:// 網址。")
+
+        redeem = game.get("redeem")
+        redeem_valid = False
+        if redeem is not None:
+            if not isinstance(redeem, dict):
+                errors.append(f"{label}：redeem 必須是物件。")
+            else:
+                if not is_https_url(redeem.get("url")):
+                    errors.append(f"{label}：redeem.url 必須是 https:// 網址。")
+                code_param = redeem.get("code_param")
+                param_ok = True
+                if code_param is not None and (
+                    not isinstance(code_param, str) or not REDEEM_PARAM_PATTERN.fullmatch(code_param)
+                ):
+                    param_ok = False
+                    errors.append(
+                        f"{label}：redeem.code_param 必須是查詢參數名稱"
+                        "（英文字母開頭，只含英數字、底線或連字號，最多 32 字元）。"
+                    )
+                redeem_label = redeem.get("label")
+                label_ok = True
+                if redeem_label is not None and (
+                    not isinstance(redeem_label, str)
+                    or not redeem_label.strip()
+                    or len(redeem_label.strip()) > 20
+                ):
+                    label_ok = False
+                    errors.append(f"{label}：redeem.label 必須是 1～20 字元的非空字串。")
+                redeem_note = redeem.get("note")
+                note_ok = True
+                if redeem_note is not None and (
+                    not isinstance(redeem_note, str) or len(redeem_note.strip()) > 100
+                ):
+                    note_ok = False
+                    errors.append(f"{label}：redeem.note 必須是最多 100 字元的字串。")
+                redeem_valid = is_https_url(redeem.get("url")) and param_ok and label_ok and note_ok
+        if redeem_valid:
+            summary["redeem_games"] += 1
 
         if check_assets and isinstance(game_id, str) and ID_PATTERN.fullmatch(game_id) and static_dir:
             asset = static_dir / "assets" / "games" / f"{game_id}.webp"
@@ -217,6 +265,7 @@ def format_report(report: dict[str, Any], max_age_hours: float) -> str:
         f"[INFO] 最後更新：{summary['updated_at'] or '未標示'}（{age_text}）；"
         f"{summary['games']} 款遊戲、{summary['codes']} 組代碼"
         f"（仍有效 {summary['active_codes']}、已到期 {summary['expired_codes']}）；"
+        f"官網直兌 {summary.get('redeem_games', 0)} 款；"
         f"新鮮度狀態：{summary['status']}。"
     )
     for message in report["warnings"]:
@@ -237,7 +286,7 @@ def main(argv: list[str] | None = None) -> int:
         except (AttributeError, ValueError):
             pass
 
-    parser = argparse.ArgumentParser(description="檢查精选兌換碼資料的新鮮度與格式")
+    parser = argparse.ArgumentParser(description="檢查精選兌換碼資料的新鮮度與格式")
     parser.add_argument("--file", type=Path, default=DEFAULT_FILE, help="featured-games.json 路徑")
     parser.add_argument("--max-age-hours", type=float, default=72, help="資料超過幾小時即失敗（預設 72）")
     parser.add_argument("--aging-hours", type=float, default=24, help="超過幾小時開始警告（預設 24）")

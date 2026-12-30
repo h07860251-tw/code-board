@@ -1,0 +1,242 @@
+{
+  "updated_at": "2026-12-30T22:18:00+08:00",
+  "updated_label": "2026/12/30 22:18（UTC+8）",
+  "ranking": {
+    "label": "巴哈姆特哈啦區熱門看板",
+    "captured_at": "2026/12/30 21:20（UTC+8）",
+    "url": "https://forum.gamer.com.tw/"
+  },
+  "freshness": {
+    "aging_hours": 24,
+    "stale_hours": 72
+  },
+  "disclaimer": "兌換碼整理自遊戲官方公告、Gachafeed 追踪與巴哈姆特哈啦區情報（2026/12/30 核對）；期限、資格與地區依官方為準，部分代碼可能限量、已被領完或僅限部分帳號。",
+  "games": [
+    {
+      "id": "silver-palace",
+      "name": "白銀之城",
+      "rank": 6,
+      "version": "1.0",
+      "version_sub": "1.0「焚盡灰姑娘」・12/14 全球公測",
+      "art_credit": "Elementa Games 官方主視覺",
+      "official_url": "https://silverpalace.elementagames.com/zh-tw/",
+      "source_label": "Gachafeed 12/30 核對＋巴哈集中串（12/24 更新）",
+      "source_url": "https://gachafeed.moe/zh/silverpalace/codes/",
+      "redeem": {
+        "url": "https://silverpalace.elementagames.com/special/gift/",
+        "code_param": "code",
+        "label": "官網兌換",
+        "note": "登入 Elementa 通行證後兌換；各代碼的官網兌換鈕會自動帶入序號。"
+      },
+      "codes": [
+        {
+          "code": "SHIBUYA",
+          "reward": "盎司 ×20,000、《萬物研究》拓展篇 ×2、演繹的鍍金書籤 ×2",
+          "expires_at": null,
+          "expiry_label": "官方未公告期限",
+          "note": "12/25 新增・玩家回報可用",
+          "added_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "code": "SILVERGIFT",
+          "reward": "盎司 ×20,000、《萬物研究》拓展篇 ×2、演繹的鍍金書籤 ×2",
+          "expires_at": null,
+          "expiry_label": "官方未公告期限",
+          "note": "開服紀念碼・Gachafeed 12/30 列為可用",
+          "added_at": "2026-12-14T00:00:00+08:00"
+        },
+        {
+          "code": "SP777",
+          "reward": "盎司 ×20,000、《萬物研究》拓展篇 ×2、演繹的鍍金書籤 ×2",
+          "expires_at": null,
+          "expiry_label": "官方未公告期限",
+          "note": "玩家實測回報",
+          "added_at": "2026-12-14T00:00:00+08:00"
+        },
+        {
+          "code": "SP888",
+          "reward": "盎司 ×20,000、《萬物研究》拓展篇 ×2、演繹的鍍金書籤 ×2",
+          "expires_at": null,
+          "expiry_label": "官方未公告期限",
+          "note": "玩家實測回報",
+          "added_at": "2026-12-14T00:00:00+08:00"
+        },
+        {
+          "code": "SP1214",
+          "reward": "盎司 ×20,000、《萬物研究》拓展篇 ×2、演繹的鍍金書籤 ×2",
+          "expires_at": null,
+          "expiry_label": "官方未公告期限",
+          "note": "玩家實測回報",
+          "added_at": "2026-12-14T00:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "wuwa",
+      "name": "鳴潮",
+      "rank": 7,
+      "version": "4.0",
+      "version_sub": "4.0「歸於暮鄉的舊痂」・年度篇章《永明的燼焰》",
+      "art_credit": "Kuro Games 官方角色宣傳圖（新共鳴者「安娜」）",
+      "official_url": "https://new-federation.kurogames-global.com/?lang=zh-tw",
+      "source_label": "Gachafeed 12/30 核對＋LDShop（12/22 更新）",
+      "source_url": "https://gachafeed.moe/zh/wuwa/codes/",
+      "codes": [
+        {
+          "code": "WUTHERINGGIFT",
+          "reward": "星聲 ×50、貝幣 ×10,000、特級共鳴促劑 ×2、中級復甦吸霧 ×2、中級營養塊 ×2",
+          "expires_at": null,
+          "expiry_label": "無公告截止日",
+          "note": "長駐新手碼・每帳號限一次",
+          "added_at": null
+        }
+      ]
+    },
+    {
+      "id": "tos",
+      "name": "神魔之塔",
+      "rank": 9,
+      "version": "2026.7",
+      "version_sub": "2026.7 版本・《約會大作戰》合作（至 2027/01/03）",
+      "art_credit": "Madhead 官方《約會大作戰》合作宣傳圖",
+      "official_url": "https://towerofsaviors.com/",
+      "source_label": "官方 FB／IG／Threads（12/25 整理）",
+      "source_url": "https://forum.gamer.com.tw/C.php?bsn=23805&snA=732579",
+      "codes": [
+        {
+          "code": "DALMIO1225",
+          "reward": "合作限定桌布「崇宮澪」×1、布蘭克之匙 ×10",
+          "expires_at": "2027-01-03T23:59:00+08:00",
+          "expiry_label": "至 2027/01/03 23:59",
+          "note": "官方 FB 聖誕驚喜",
+          "added_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "code": "2612CHRISTMAS",
+          "reward": "袋中瘋頭 ×1、1星禮物「聖誕紅帽」×1",
+          "expires_at": "2026-12-31T23:59:00+08:00",
+          "expiry_label": "至 2026/12/31 23:59",
+          "note": "官方 Threads 專屬",
+          "added_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "code": "261224IGXMAS",
+          "reward": "曈芒靈石 ×1、1星禮物「聖誕紅帽」×1",
+          "expires_at": "2026-12-31T23:59:00+08:00",
+          "expiry_label": "至 2026/12/31 23:59",
+          "note": "官方 IG 專區",
+          "added_at": "2026-12-24T00:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "brown-dust-2",
+      "name": "棕色塵埃2",
+      "rank": 10,
+      "version": "2.41.13",
+      "version_sub": "2.41.13・3.5 週年聖誕改版（12/31 維護更新）",
+      "art_credit": "NEOWIZ / GAMFS N 官方 3.5 週年主視覺",
+      "official_url": "https://www.browndust2.com/zh-tw/",
+      "source_label": "官方 12 月優惠券公告＋Gachafeed 12/30 核對",
+      "source_url": "https://gachafeed.moe/zh/bd2/codes/",
+      "redeem": {
+        "url": "https://redeem.bd2.pmang.cloud/bd2/index.html?lang=zh-TW",
+        "label": "官網兌換",
+        "note": "官網需輸入遊戲暱稱與序號，請先按「複製」再前往。"
+      },
+      "codes": [
+        {
+          "code": "BURAJORADILABO26",
+          "reward": "抽抽樂券 ×3",
+          "expires_at": "2026-12-30T23:59:00+09:00",
+          "expiry_label": "至 12/30 23:59 KST（台灣 22:59）",
+          "note": "官方 X 12/27 發布・今天到期",
+          "added_at": "2026-12-27T00:00:00+08:00"
+        },
+        {
+          "code": "BD2RADIOSANTA",
+          "reward": "抽抽樂券 ×3",
+          "expires_at": "2027-01-31T23:59:00+09:00",
+          "expiry_label": "至 2027/01/31 23:59 KST（台灣 22:59）",
+          "note": "官方電台碼",
+          "added_at": "2026-12-05T00:00:00+09:00"
+        },
+        {
+          "code": "2026BD2DEC",
+          "reward": "抽抽樂券 ×3（12 月本月優惠券）",
+          "expires_at": "2026-12-31T23:59:00+09:00",
+          "expiry_label": "至 12/31 23:59 KST（台灣 22:59）",
+          "note": "官方月度優惠券・每帳號限 1 次",
+          "added_at": "2026-11-30T00:00:00+09:00"
+        },
+        {
+          "code": "BD2RADIOWOLF",
+          "reward": "抽抽樂券 ×3",
+          "expires_at": "2026-12-31T23:59:00+09:00",
+          "expiry_label": "至 12/31 23:59 KST（台灣 22:59）",
+          "note": "官方電台碼",
+          "added_at": "2026-11-28T00:00:00+09:00"
+        }
+      ]
+    },
+    {
+      "id": "genshin",
+      "name": "原神",
+      "rank": 18,
+      "version": "7.3",
+      "version_sub": "7.3「她所眷愛的世界」・12/16 上線",
+      "art_credit": "HoYoverse 官方 7.3 版本劇情畫面",
+      "official_url": "https://genshin.hoyoverse.com/zh-tw/",
+      "source_label": "官方 X／HoyoLab＋Gachafeed 12/30 核對",
+      "source_url": "https://gachafeed.moe/zh/genshin/codes/",
+      "redeem": {
+        "url": "https://genshin.hoyoverse.com/zh-tw/gift",
+        "code_param": "code",
+        "label": "官網兌換",
+        "note": "登入 HoYoverse 帳號後兌換；各代碼的官網兌換鈕會自動帶入序號。"
+      },
+      "codes": [
+        {
+          "code": "TSARITSA",
+          "reward": "原石 ×30、大英雄的經驗 ×2、摩拉 ×20,000",
+          "expires_at": "2027-01-30T23:59:00+08:00",
+          "expiry_label": "至 2027/01/30（UTC+8）",
+          "note": "官方 X 12/29 發布",
+          "added_at": "2026-12-29T00:00:00+08:00"
+        },
+        {
+          "code": "HAPPYNEWYEAR",
+          "reward": "摩拉 ×20,000、大英雄的經驗 ×3、節慶禮品與料理（依遊戲內為準）",
+          "expires_at": "2027-01-09T23:59:00+08:00",
+          "expiry_label": "至 2027/01/09（UTC+8）",
+          "note": "官方 X 12/28 發布・新年禮物碼",
+          "added_at": "2026-12-28T00:00:00+08:00"
+        },
+        {
+          "code": "TsaritsasCallToArms",
+          "reward": "原石 ×40、大英雄的經驗 ×3、摩拉 ×20,000",
+          "expires_at": "2027-01-15T23:59:00+08:00",
+          "expiry_label": "至 2027/01/15 23:59",
+          "note": "「女皇集結令」活動",
+          "added_at": "2026-12-15T00:00:00+08:00"
+        },
+        {
+          "code": "ANASTASYA",
+          "reward": "摩拉 ×20,000、大英雄的經驗 ×2、精鍛用魔礦 ×2",
+          "expires_at": "2027-02-03T00:00:00+08:00",
+          "expiry_label": "至 2027/02/03 00:00",
+          "note": "官方兌換碼",
+          "added_at": "2026-12-04T00:00:00+08:00"
+        },
+        {
+          "code": "GENSHINGIFT",
+          "reward": "原石 ×50、大英雄的經驗 ×3",
+          "expires_at": null,
+          "expiry_label": "長駐／週期開放",
+          "note": "部分帳號可能已兌換",
+          "added_at": null
+        }
+      ]
+    }
+  ]
+}

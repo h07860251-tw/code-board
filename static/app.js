@@ -338,6 +338,42 @@
   const FEATURED_MAX_LATEST = 8;
   const FEATURED_DEFAULT_AGING_HOURS = 24;
   const FEATURED_DEFAULT_STALE_HOURS = 72;
+  const FEATURED_REDEEM_PARAM_PATTERN = /^[A-Za-z][A-Za-z0-9_-]{0,31}$/;
+
+  function featuredRedeemInfo(game) {
+    const redeem = game && typeof game.redeem === 'object' && game.redeem ? game.redeem : null;
+    if (!redeem || typeof redeem.url !== 'string') return null;
+    let url;
+    try {
+      url = new URL(redeem.url);
+    } catch {
+      return null;
+    }
+    if (url.protocol !== 'https:') return null;
+    const codeParam =
+      typeof redeem.code_param === 'string' && FEATURED_REDEEM_PARAM_PATTERN.test(redeem.code_param)
+        ? redeem.code_param
+        : '';
+    const label =
+      typeof redeem.label === 'string' && redeem.label.trim()
+        ? redeem.label.trim().slice(0, 20)
+        : '官網兌換';
+    const note =
+      typeof redeem.note === 'string' && redeem.note.trim() ? redeem.note.trim().slice(0, 100) : '';
+    return { url: url.href, codeParam, label, note };
+  }
+
+  function featuredRedeemUrl(info, code) {
+    if (!info) return '';
+    const url = new URL(info.url);
+    if (info.codeParam && code) url.searchParams.set(info.codeParam, code);
+    return url.href;
+  }
+
+  function featuredRedeemTitle(info, withCode) {
+    if (withCode && info.codeParam) return `${info.label}（另開新分頁，自動帶入序號）`;
+    return `${info.label}（另開新分頁${info.note ? `；${info.note}` : ''}）`;
+  }
 
   const FEATURED_FRESHNESS_LABELS = {
     fresh: (info) => `資料最新・${formatDataAge(info.ageHours)}前更新`,
@@ -455,10 +491,11 @@
       }
       const activeCodes = featuredActiveCodes(game);
       if (activeCodes.length > 0) {
-        entries.push({ game, activeCodes });
+        const redeem = featuredRedeemInfo(game);
+        entries.push({ game, activeCodes, redeem });
         for (const item of activeCodes) {
           if (isNewFeaturedCode(item)) {
-            latest.push({ game, item, addedAt: featuredCodeAddedAt(item) });
+            latest.push({ game, item, addedAt: featuredCodeAddedAt(item), redeem });
           }
         }
       }
@@ -479,18 +516,25 @@
     // 到期時間一到、資料過期或新碼滿 7 天時，只重畫有變化的精選區，不動看板與焦點。
     const signature = JSON.stringify({
       freshness: [freshnessInfo.status, freshnessText, freshnessAlert, data.updated_label || ''],
-      latest: latestItems.map(({ game, item }) => [game.id, item.code]),
-      entries: entries.map(({ game, activeCodes }) => [
+      latest: latestItems.map(({ game, item, redeem }) => [
+        game.id,
+        item.code,
+        redeem ? featuredRedeemUrl(redeem, item.code) : '',
+      ]),
+      entries: entries.map(({ game, activeCodes, redeem }) => [
         game.id,
         game.name,
         game.version,
+        game.version_sub || '',
         game.rank,
+        redeem ? [redeem.url, redeem.codeParam, redeem.label, redeem.note] : null,
         activeCodes.map((item) => [
           item.code,
           item.expiry_label,
           item.reward,
           item.note,
           isNewFeaturedCode(item),
+          redeem && redeem.codeParam ? featuredRedeemUrl(redeem, item.code) : '',
         ]),
       ]),
     });
@@ -503,8 +547,9 @@
 
     if (latestItems.length > 0) {
       els.featuredLatestList.innerHTML = latestItems
-        .map(
-          ({ game, item }) => `
+        .map(({ game, item, redeem }) => {
+          const redeemUrl = redeem ? featuredRedeemUrl(redeem, item.code) : '';
+          return `
             <div class="latest-item">
               <span class="latest-game">${esc(game.name)}</span>
               <code class="latest-code">${esc(item.code)}</code>
@@ -513,8 +558,17 @@
               )}" aria-label="複製 ${esc(game.name)} 兌換碼 ${esc(item.code)}">
                 <svg aria-hidden="true"><use href="#i-copy"></use></svg><span>複製</span>
               </button>
-            </div>`
-        )
+              ${
+                redeemUrl
+                  ? `<a class="latest-redeem" href="${esc(redeemUrl)}" target="_blank" rel="noopener noreferrer" aria-label="前往 ${esc(
+                      game.name
+                    )} ${esc(redeem.label)} ${esc(item.code)}（另開新分頁）" title="${esc(
+                      featuredRedeemTitle(redeem, true)
+                    )}"><svg aria-hidden="true"><use href="#i-external"></use></svg></a>`
+                  : ''
+              }
+            </div>`;
+        })
         .join('');
       els.featuredLatest.hidden = false;
     } else {
@@ -523,15 +577,18 @@
     }
 
     els.featuredGrid.innerHTML = entries
-      .map(({ game, activeCodes }, index) => {
+      .map(({ game, activeCodes, redeem }, index) => {
         const wide = entries.length % 2 === 1 && index === entries.length - 1;
         const version = game.version ? esc(game.version) : '—';
+        const cardRedeemUrl = redeem ? featuredRedeemUrl(redeem, '') : '';
         const codeRows = activeCodes
           .map((item) => {
             const isNew = isNewFeaturedCode(item);
             const note = item.note
               ? `<span class="sep">·</span><span class="note">${esc(item.note)}</span>`
               : '';
+            const codeRedeemUrl =
+              redeem && redeem.codeParam ? featuredRedeemUrl(redeem, item.code) : '';
             return `
               <div class="featured-code" role="listitem">
                 <div class="featured-code-info">
@@ -546,11 +603,22 @@
                     )}${note}
                   </span>
                 </div>
-                <button class="featured-copy" type="button" data-featured-copy data-code="${esc(
-                  item.code
-                )}" aria-label="複製 ${esc(game.name)} 兌換碼 ${esc(item.code)}">
-                  <svg aria-hidden="true"><use href="#i-copy"></use></svg><span>複製</span>
-                </button>
+                <div class="featured-code-actions">
+                  ${
+                    codeRedeemUrl
+                      ? `<a class="featured-redeem" href="${esc(codeRedeemUrl)}" target="_blank" rel="noopener noreferrer" aria-label="前往 ${esc(
+                          game.name
+                        )} ${esc(redeem.label)}並帶入序號 ${esc(item.code)}（另開新分頁）" title="官網兌換・自動帶入序號（另開新分頁）"><svg aria-hidden="true"><use href="#i-external"></use></svg><span>${esc(
+                          redeem.label
+                        )}</span></a>`
+                      : ''
+                  }
+                  <button class="featured-copy" type="button" data-featured-copy data-code="${esc(
+                    item.code
+                  )}" aria-label="複製 ${esc(game.name)} 兌換碼 ${esc(item.code)}">
+                    <svg aria-hidden="true"><use href="#i-copy"></use></svg><span>複製</span>
+                  </button>
+                </div>
               </div>`;
           })
           .join('');
@@ -559,6 +627,21 @@
           .filter(Boolean)
           .map(esc)
           .join('・');
+
+        const cardRedeemLink = redeem
+          ? `<a class="featured-redeem-link" href="${esc(cardRedeemUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(
+              featuredRedeemTitle(redeem, false)
+            )}"><svg aria-hidden="true"><use href="#i-external"></use></svg><span>${esc(
+              redeem.label
+            )}</span><span class="sr-only">（另開新分頁）</span></a>`
+          : '';
+
+        const redeemNote =
+          redeem && redeem.note
+            ? `<p class="featured-redeem-note"><svg aria-hidden="true"><use href="#i-info"></use></svg><span>${esc(
+                redeem.note
+              )}</span></p>`
+            : '';
 
         return `
           <article class="featured-card${wide ? ' is-wide' : ''}" data-featured-id="${esc(game.id)}">
@@ -575,13 +658,17 @@
                   <h3>${esc(game.name)}</h3>
                   <p class="featured-sub">${esc(game.version_sub || `目前版本 ${game.version || ''}`)}</p>
                 </div>
-                <button class="featured-board-link" type="button" data-featured-game="${esc(
-                  game.name
-                )}" aria-label="查看 ${esc(game.name)} 的玩家分享序號">
-                  <span>看玩家分享</span><svg aria-hidden="true"><use href="#i-arrow-down"></use></svg>
-                </button>
+                <div class="featured-title-actions">
+                  ${cardRedeemLink}
+                  <button class="featured-board-link" type="button" data-featured-game="${esc(
+                    game.name
+                  )}" aria-label="查看 ${esc(game.name)} 的玩家分享序號">
+                    <span>看玩家分享</span><svg aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+                  </button>
+                </div>
               </div>
               <div class="featured-codes" role="list" aria-label="${esc(game.name)} 目前可用兌換碼">${codeRows}</div>
+              ${redeemNote}
               <p class="featured-credit">${creditBits}</p>
             </div>
           </article>`;

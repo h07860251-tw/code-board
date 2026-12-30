@@ -2261,6 +2261,36 @@ textarea {
   color: #fff;
 }
 
+.latest-redeem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.latest-redeem svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.latest-redeem:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.latest-redeem:active {
+  transform: translateY(1px);
+}
+
 .featured-head {
   display: flex;
   align-items: flex-end;
@@ -2549,6 +2579,49 @@ textarea {
   height: 13px;
 }
 
+.featured-title-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  flex: none;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.featured-redeem-link {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff7a3d 0%, #e4471c 100%);
+  color: #fff;
+  font-size: 0.73rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -12px rgba(255, 92, 40, 0.95);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.featured-redeem-link:hover {
+  filter: brightness(1.1);
+}
+
+.featured-redeem-link:active {
+  transform: translateY(1px);
+}
+
+.featured-redeem-link svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
 .featured-codes {
   display: flex;
   flex-direction: column;
@@ -2702,6 +2775,73 @@ textarea {
 .featured-copy.is-copied {
   border-color: #0f9d7c;
   background: #0f9d7c;
+}
+
+.featured-code-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+}
+
+.featured-redeem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 4px;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 191, 128, 0.6);
+  border-radius: 9px;
+  background: rgba(255, 122, 58, 0.24);
+  color: #ffe6d4;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.featured-redeem svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.featured-redeem:hover {
+  border-color: rgba(255, 220, 180, 0.95);
+  background: rgba(255, 122, 58, 0.42);
+}
+
+.featured-redeem:active {
+  transform: translateY(1px);
+}
+
+.featured-redeem-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 8px 0 0;
+  color: rgba(255, 232, 213, 0.88);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.55;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  overflow-wrap: anywhere;
+}
+
+.featured-redeem-note svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  margin-top: 0.2em;
+}
+
+.featured-redeem-note + .featured-credit {
+  margin-top: 5px;
 }
 
 .featured-credit {
@@ -4112,6 +4252,19 @@ html:has(dialog[open]) {
 
   .featured-copy {
     padding: 7px 9px;
+  }
+
+  .featured-redeem {
+    width: 34px;
+    padding: 7px;
+  }
+
+  .featured-redeem span {
+    display: none;
+  }
+
+  .featured-redeem-link {
+    padding: 7px 10px;
   }
 
   .game-group-head.has-art {

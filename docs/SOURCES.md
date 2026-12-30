@@ -1,6 +1,6 @@
 # 資料來源與素材說明
 
-> 快照時間：2026/12/30 21:35（UTC+8）  
+> 快照時間：2026/12/30 22:18（UTC+8；兌換碼與版本查證時間為 21:20～21:35，22:18 補上官網兌換連結）  
 > 榜單擷取時間：2026/12/30 21:20（UTC+8）  
 > 兌換碼與版本資訊變動很快，實際可用情形請以遊戲內與官方公告為準。
 
@@ -91,6 +91,21 @@
   - `GENSHINGIFT`：[LDShop 原神兌換碼整理（2026/12/16 核對）](https://www.ldshop.gg/tw/blog/news/newest-livestream-code-genshin-impact.html) 列為長駐／週期性開放兌換碼（原石 ×50、大英雄的經驗 ×3），部分帳號可能已兌換過而無法再使用。
 - **未收錄**：Gachafeed 另列 `BDDXLL2RKD9S`（原石 ×60）、`GS73XIABBB`、`GS73XOQOTQ` 與 `AMAZING` 系列等可用碼，本次未逐碼查證官方期限，為控制卡片長度未收錄，可自行嘗試；7.3 前瞻直播碼 `THEWORLDSHELOVES`、`CRYOARCHONAFS`、`THEHEADMAID` 已於 12/07 過期。
 
+### 官網兌換頁查證（2026/12/30）
+
+以 Chrome 實際開啟官網兌換頁確認是否支援「網頁直接輸入序號」與「以網址預先帶入序號」；只有確認可用的遊戲才在 `featured-games.json` 加入 `redeem` 欄位，前端才會顯示「官網兌換」連結。
+
+| 遊戲 | 官網兌換頁 | 網址帶入序號 | 查證結果與備註 |
+| --- | --- | --- | --- |
+| 白銀之城 | [silverpalace.elementagames.com/special/gift/](https://silverpalace.elementagames.com/special/gift/) | 支援 `?code=<序號>` | 開啟 `?code=SHIBUYA` 時輸入框自動填入 `SHIBUYA`；需登入 Elementa 通行證並選擇角色。 |
+| 棕色塵埃 2 | [redeem.bd2.pmang.cloud/bd2/index.html?lang=zh-TW](https://redeem.bd2.pmang.cloud/bd2/index.html?lang=zh-TW) | 不支援序號預填 | 官方網頁可輸入「暱稱＋酷碰序號」；頁面程式只讀取 `lang`（語言）與 `userId`（暱稱）參數，序號欄位固定空白，因此卡片上的連結只能開啟兌換頁，序號需先在卡片按「複製」再貼上。 |
+| 原神 | [genshin.hoyoverse.com/zh-tw/gift](https://genshin.hoyoverse.com/zh-tw/gift) | 支援 `?code=<序號>` | 開啟 `?code=TSARITSA` 時兌換碼欄位自動填入；需登入 HoYoverse 帳號並選擇伺服器與角色。 |
+| 鳴潮 | 無 | — | 官網 `/gift-cd-key/`、`/zh-tw/main/gift-cd-key/` 都會轉回首頁，沒有網頁兌換頁；官方與整理站都指出只能在遊戲內兌換，因此不顯示「官網兌換」。 |
+| 神魔之塔 | [redeem.tosgame.com](https://redeem.tosgame.com/)（非虛寶碼兌換） | — | 該網頁是 MyCard 專屬卡等儲值活動的贈品序號兌換網，不是輸入 `DALMIO1225` 等兌換碼的頁面；官方公告與巴哈討論串都說明在遊戲內輸入序號，因此不顯示「官網兌換」。 |
+
+- `featured-games.json` 的 `redeem` 欄位：`url`（必填，https 官網兌換頁）、`code_param`（選填，可預先帶入序號的查詢參數名稱，例如 `code`）、`label`（選填，預設「官網兌換」）、`note`（選填，顯示在卡片代碼列表下方，說明登入或輸入方式）。
+- 前端只接受 `https:` 網址，並以 `URLSearchParams` 附加參數（自動編碼）；所有外部連結皆以新分頁開啟並加上 `rel="noopener noreferrer"`。官網改版或查詢參數失效時，請重新查證並更新 `redeem` 欄位。
+
 ### 榜單新進但未收錄的遊戲
 
 - **明日方舟：終末地（#4）**：截至 2026/12/20 查核整理站尚無可用兌換碼，暫不列入。
@@ -119,6 +134,7 @@
    - `ranking.captured_at` 更新為巴哈榜單擷取時間；`games[].rank`、`version`、`version_sub` 同步更新。
    - 新代碼填入 `added_at`（含時區；7 天內會出現在首頁「近 7 天新增」列並帶「最新」徽章）、`expires_at`（含時區的 ISO 8601，例如 `2026-12-31T23:59:00+08:00`；無公告期限填 `null`）、`reward`、`expiry_label`、`note`、`source_label`。`reward`、`expiry_label`、`code` 為必填。
    - 已過期或確定失效的代碼直接移除；`freshness.aging_hours`（預設 24）與 `freshness.stale_hours`（預設 72）控制頁面提醒門檻。
+   - 若該遊戲官網支援網頁兌換，補上 `redeem`（`url`、可選 `code_param`／`label`／`note`）；官網不支援時不要填，避免把玩家帶到不能輸入兌換碼的頁面。`check_freshness.py` 會驗證 `redeem.url` 必須是 https，`code_param` 只能是英文字母開頭的參數名稱，`label` 最多 20 字、`note` 最多 100 字。
 3. 替換 `static/assets/games/*.webp` 更新主視覺；檔名與 JSON 的 `id` 對應（`art-<id>` class）。
 4. 執行檢查：
    ```bash
